@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crazy Birthday Surprise 🎂</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}
+body{background:linear-gradient(135deg,#ff3f8e,#7b45ff 50%,#17c9dc);overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.screen{display:none;min-height:100vh;padding:64px 16px 34px;align-items:center;justify-content:center;text-align:center}
+.screen.active{display:flex}.card{width:min(760px,96vw);padding:28px 20px;border:2px solid #ffffff55;border-radius:30px;background:#ffffff20;backdrop-filter:blur(12px);box-shadow:0 18px 55px #26002f55}
+h1{font-size:clamp(2.2rem,9vw,4.6rem);margin:8px 0 16px;text-shadow:0 5px 18px #40004055}h2{font-size:clamp(1.7rem,7vw,3rem)}
+p{line-height:1.7;font-size:1.05rem}.emoji{font-size:5rem;animation:float 1.8s ease-in-out infinite}
+button{border:0;cursor:pointer}.btn{padding:14px 22px;margin:8px 5px;border-radius:999px;background:linear-gradient(90deg,#ffe34d,#ff9a42);color:#5c1e00;font-weight:900;font-size:1rem;box-shadow:0 9px 25px #0003}.btn:active{transform:scale(.95)}
+#sound{position:fixed;right:12px;top:12px;z-index:100;padding:10px 14px;border-radius:999px;background:#ffffffe8;color:#6125aa;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}.mini{padding:18px;border-radius:20px;background:#ffffff1c;border:1px solid #fff5;cursor:pointer;transition:.25s}.mini.open{background:#ffffff35;transform:scale(1.03)}.answer{display:none;margin-top:8px}.mini.open .answer{display:block}
+.pinata{font-size:8rem;display:inline-block;cursor:pointer;user-select:none;filter:drop-shadow(0 12px 16px #0005)}.hit{animation:hit .2s}.counter{font-size:1.35rem;font-weight:900;margin:10px}.gift{font-size:7rem;animation:float 1.5s infinite}.secret{text-align:left;white-space:pre-line;min-height:300px;padding:20px;border-radius:20px;background:#0002}
+@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}@keyframes hit{50%{transform:translateX(16px) rotate(10deg) scale(1.08)}}
+.shake{animation:shake .7s linear}.pop{animation:pop .45s cubic-bezier(.17,.89,.32,1.4)}@keyframes pop{0%{opacity:0;transform:scale(.5)}75%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}@keyframes shake{0%,100%{transform:translate(0)}10%{transform:translate(-9px,4px)}20%{transform:translate(9px,-4px)}30%{transform:translate(-8px,-3px)}40%{transform:translate(8px,3px)}50%{transform:translate(-6px)}60%{transform:translate(6px)}80%{transform:translate(-3px)}}
+.balloon{position:fixed;font-size:2.4rem;bottom:-80px;z-index:1;animation:balloon 9s linear infinite}@keyframes balloon{to{transform:translateY(-120vh) rotate(360deg)}}
+.fall{position:fixed;top:-30px;font-size:1.7rem;z-index:60;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.burst{position:fixed;font-size:3rem;z-index:70;animation:burst 1.3s ease-out forwards}@keyframes burst{0%{transform:scale(.1);opacity:1}55%{transform:scale(1.7)}100%{transform:scale(3) translateY(-30px);opacity:0}}
+.flash{position:fixed;inset:0;background:#fff;z-index:80;animation:flash .18s forwards}@keyframes flash{to{opacity:0}}
+</style>
+</head>
+<body>
+<button id="sound">🔊 Sound ON</button><div id="fx"></div>
+
+<section class="screen active" id="s1"><div class="card"><div class="emoji">🎁</div><h1>Hey you… 👀</h1><p>Tumhare liye kuch banaya hai.<br><br>Lekin ek rule hai… <b>sab buttons press karne hain 😌❤️</b></p><button class="btn" onclick="start()">OPEN MY SURPRISE 🎁</button></div></section>
+
+<section class="screen" id="s2"><div class="card"><div class="emoji">🎂</div><h2>Happy Birthday! ❤️</h2><p>Happy Birthday to someone who became a very special part of my life. ❤️<br><br>Aaj ka din tumhara hai, isliye aaj tumhari smile meri favourite thing hai. 🥹<br><br>Bas abhi surprise khatam nahi hua… 😌</p><button class="btn" onclick="next(3)">NEXT →</button></div></section>
+
+<section class="screen" id="s3"><div class="card"><h2>Things I Like About You 🫶❤️</h2><p>Har card ko click karna hai! 👀❤️</p><div class="cards">
+<div class="mini" onclick="card(this)"><b>✨ Your smile ❤️</b><div class="answer">Seriously… tumhari smile ka koi competition nahi. 🥹</div></div>
+<div class="mini" onclick="card(this)"><b>🫶 The way you talk</b><div class="answer">Tumhari baatein sunna mujhe genuinely pasand hai.</div></div>
+<div class="mini" onclick="card(this)"><b>❤️ Your caring side</b><div class="answer">Tum jis tarah care karte ho… woh bohot special hai.</div></div>
+<div class="mini" onclick="card(this)"><b>😂 Funny moments</b><div class="answer">Kabhi kabhi tum itne funny hote ho ke bas… 😂</div></div>
+<div class="mini" onclick="card(this)"><b>✨ You make days better</b><div class="answer">Tumhari wajah se normal din bhi special lagne lagte hain.</div></div>
+</div><button class="btn" onclick="resetGame();next(4)">AB EK GAME HO JAYE? 🎮</button></div></section>
+
+<section class="screen" id="s4"><div class="card"><h2>🪅 BIRTHDAY PIÑATA 🪅</h2><p>Asli challenge shuru! 😈<br><b>10 baar tap karo.</b><br>Last hit par… kuch crazy hone wala hai. 👀</p><div id="p" class="pinata" onclick="hit()">🪅</div><div id="count" class="counter">10 HITS LEFT</div><div id="hint"></div></div></section>
+
+<section class="screen" id="s5"><div class="card"><div class="emoji">💥</div><h2>BOOOOOOM! 🎉</h2><p><b>You did it!</b><br>Piñata successfully opened! 😭❤️<br><br>And yes… candies bhi tumhari hain. 🍬🍭🍫</p><div style="font-size:2.8rem">🍬 🍭 🍫 🧁 🎊</div><button class="btn" onclick="next(6);rewardSound()">CLAIM MY REWARD 🎁</button></div></section>
+
+<section class="screen" id="s6"><div class="card"><div class="gift">🎁</div><h2>CONGRATULATIONS! 🏆🎉</h2><p>Tumne apna birthday reward unlock kar liya. 😌<br><br><b>✨ Ek special message sirf tumhare liye. ❤️</b></p><button class="btn" onclick="next(7);showSecret()">OPEN MY GIFT 💌</button></div></section>
+
+<section class="screen" id="s7"><div class="card"><h2>🤫 One More Thing… 👀❤️</h2><p id="intro">I have one more thing to tell you… 👀❤️</p><button id="secretBtn" class="btn" onclick="showSecret()">OPEN SECRET 🤫</button><div id="secret" class="secret" style="display:none"></div><button id="last" class="btn" style="display:none" onclick="next(8)">ONE LAST THING →</button></div></section>
+
+<section class="screen" id="s8"><div class="card"><div class="emoji">🎂</div><h1>HAPPY BIRTHDAY! 🎉❤️</h1><p>Okay… surprise finally finished! 😭❤️<br><br>I hope tumhe ye little surprise pasand aaya. 🥹<br><br>Ab jao aur apna birthday enjoy karo, birthday boy! 🎂🎉<br><br><b>Tum mujhe ek treat owe karte ho. 😌😂</b><br><br>Happy Birthday once again! ❤️</p><div style="font-size:2.5rem">🎈🍬🎊🧁🍭🎉</div><button class="btn" onclick="restart()">PLAY AGAIN 🔄</button><button class="btn" onclick="resetGame();next(4)">REPLAY BIRTHDAY PIÑATA 🪅</button></div></section>
+
+<script>
+let AC=null,muted=false,hits=0,typing=null;
+const text=`Okay… ab thori si serious baat. 🥹❤️
+
+Tum meri life mein un logon mein se ho jo bina kisi special reason ke bhi mere face par smile le aate hain.
+
+Tumhari choti choti baatein, tumhara care karna, tumhara mujhe hasana… honestly, ye sab mere liye bohot matter karta hai. ❤️
+
+Main shayad har baar words mein express na kar paun, lekin tum mere liye genuinely bohot special ho. 🫶
+
+I hope tumhara ye birthday tumhari life ke sabse beautiful memories mein se ek bane. 🎂✨
+
+Aur meri ek choti si wish hai…
+
+Jitni khushi tum dusron ko dete ho, usse kahin zyada khushi tumhe mile. ❤️
+
+Thank you for being you. 🥹
+
+Happy Birthday, birthday boy. 🎂❤️
+
+And just remember…
+
+You are loved, you are special, and you will always have a little piece of my heart. ❤️‍🩹
+
+Ab smile karo… warna itni mehnat se banaya hua surprise waste ho jayega. 😭😂❤️`;
+
+function audio(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}
+function tone(f,d=.1,t='sine',v=.06,delay=0){if(muted)return;audio();let o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+delay;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d+.02)}
+function drum(t=0){tone(110,.18,'sine',.12,t);tone(60,.13,'square',.05,t+.03)}
+function snare(t=0){tone(190,.07,'triangle',.06,t);tone(900,.05,'square',.025,t)}
+function start(){audio();for(let i=0;i<7;i++)drum(i*.27);for(let i=0;i<8;i++)snare(i*.27+.13);[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.06,2+i*.12));setTimeout(()=>{horn();fireworks(12);confetti(90)},2600);next(2)}
+function horn(){tone(400,.18,'sawtooth',.08);tone(650,.22,'sawtooth',.07,.18);tone(950,.3,'sawtooth',.06,.4)}
+function clickS(){tone(500,.06,'square',.05);tone(850,.08,'triangle',.04,.04)}
+function cardS(){tone(330,.07,'triangle',.05);tone(680,.11,'triangle',.045,.06)}
+function boom(){tone(55,.55,'sawtooth',.15,0);tone(120,.35,'square',.1,.03);tone(400,.2,'triangle',.07,.3)}
+function next(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');scrollTo(0,0);clickS()}
+function card(x){x.classList.toggle('open');x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');cardS()}
+function resetGame(){hits=0;document.getElementById('p').textContent='🪅';document.getElementById('count').textContent='10 HITS LEFT';document.getElementById('hint').textContent=''}
+function vibrate(pattern){if(navigator.vibrate)navigator.vibrate(pattern)}
+function shake(ms=800){document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),ms);vibrate([80,40,120])}
+function hit(){if(hits>=10)return;hits++;document.getElementById('p').classList.remove('hit');void document.getElementById('p').offsetWidth;document.getElementById('p').classList.add('hit');tone(95,.12,'square',.1);let left=10-hits;document.getElementById('count').textContent=left+' HITS LEFT';fall(3);if(left<=3){for(let i=0;i<4;i++)snare(i*.08)}if(hits===8){document.getElementById('hint').innerHTML='<h3>😳 WAIT… IT IS CRACKING! 💥</h3>';tone(180,.3,'sawtooth',.08);vibrate(120)}if(hits===10){document.getElementById('p').textContent='💥';document.getElementById('hint').innerHTML='<h2 class="pop">BOOOOOOM! 🎉</h2><p>THE PIÑATA EXPLODED! 🍬🍭</p>';boom();shake(1500);flash();fireworks(28);confetti(180);for(let i=0;i<25;i++)setTimeout(()=>fall(2),i*35);setTimeout(()=>horn(),250);setTimeout(()=>next(5),1800)}}
+function fall(n=2){for(let i=0;i<n;i++){let e=document.createElement('div');e.className='fall';e.textContent=['🍬','🍭','🍫','🎊','✨'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=2.5+Math.random()*2+'s';document.getElementById('fx').appendChild(e);setTimeout(()=>e.remove(),5000)}}
+function confetti(n){for(let i=0;i<n;i++)setTimeout(()=>fall(1),i*12)}
+function fireworks(n){for(let i=0;i<n;i++){let e=document.createElement('div');e.className='burst';e.textContent=['🎆','🎇','✨','💥'][Math.floor(Math.random()*4)];e.style.left=5+Math.random()*90+'vw';e.style.top=8+Math.random()*65+'vh';e.style.animationDelay=Math.random()*.7+'s';document.getElementById('fx').appendChild(e);setTimeout(()=>e.remove(),2200)}}
+function flash(){let e=document.createElement('div');e.className='flash';document.body.appendChild(e);setTimeout(()=>e.remove(),220)}
+function rewardSound(){[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.06,i*.12));fireworks(8)}
+function showSecret(){if(typing)return;document.getElementById('secretBtn').style.display='none';document.getElementById('intro').style.display='none';let box=document.getElementById('secret');box.style.display='block';box.textContent='';let i=0;typing=setInterval(()=>{box.textContent+=text[i++]||'';if(i>=text.length){clearInterval(typing);typing=null;document.getElementById('last').style.display='inline-block';document.getElementById('last').classList.add('pop');fireworks(7)}},8);setTimeout(()=>{if(document.getElementById('last').style.display==='none'){document.getElementById('last').style.display='inline-block';document.getElementById('last').classList.add('pop')}},5000);clickS()}
+function restart(){clearInterval(typing);typing=null;document.getElementById('secret').style.display='none';document.getElementById('last').style.display='none';document.getElementById('secretBtn').style.display='inline-block';document.getElementById('intro').style.display='block';resetGame();next(1)}
+document.getElementById('sound').onclick=()=>{muted=!muted;document.getElementById('sound').textContent=muted?'🔇 Sound OFF':'🔊 Sound ON';if(!muted){audio();clickS()}}
+for(let i=0;i<14;i++){let e=document.createElement('div');e.className='balloon';e.textContent='🎈';e.style.left=Math.random()*100+'vw';e.style.animationDelay=(-Math.random()*9)+'s';document.body.appendChild(e)}
+</script>
+</body></html>
